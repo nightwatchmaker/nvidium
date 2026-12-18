@@ -8,6 +8,8 @@
     "minecraft.MixinCamera",
     "minecraft.MixinFogRenderer",
     "minecraft.MixinGlDevice",
+    "minecraft.MixinVulkanBackend",
+    "minecraft.MixinVulkanDevice",
     "minecraft.TextureAtlasAccessor",
     "sodium.MixinChunkBuilderMeshingTask",
     "sodium.MixinChunkBuildOutput",

@@ -13,6 +13,8 @@ public class Nvidium {
     public static final Logger LOGGER = LoggerFactory.getLogger("Nvidium");
     public static boolean IS_COMPATIBLE = false;
     public static boolean IS_ENABLED = false;
+    public static volatile boolean IS_VULKAN = false;
+    public static volatile com.mojang.blaze3d.vulkan.VulkanDevice VULKAN_DEVICE = null;
     public static boolean IS_DEBUG = System.getProperty("nvidium.isDebug", "false").equals("TRUE");
     public static boolean SUPPORTS_PERSISTENT_SPARSE_ADDRESSABLE_BUFFER = true;
     public static boolean FORCE_DISABLE = false;
@@ -49,5 +51,17 @@ public class Nvidium {
             LOGGER.info("Enabling Nvidium");
         }
         IS_ENABLED = IS_COMPATIBLE;
+    }
+
+    //Called from MixinVulkanDevice after the Vulkan backend has created its device
+    public static void onVulkanDeviceCreated(com.mojang.blaze3d.vulkan.VulkanDevice device) {
+        VULKAN_DEVICE = device;
+        IS_VULKAN = true;
+        //The requirements injected into VulkanBackend guarantee the device has the
+        //needed extension/features if device creation succeeded
+        IS_COMPATIBLE = true;
+        LOGGER.info("Nvidium: Vulkan backend detected (MC Vulkan device), Vulkan renderer port in progress");
+        //Renderer is not ported yet: keep terrain rendering disabled so the game runs normally
+        IS_ENABLED = false;
     }
 }
